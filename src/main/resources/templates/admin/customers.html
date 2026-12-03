@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopSphere | Customer Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar text-white">
+            <h3 class="mb-4">ShopSphere</h3>
+
+            <ul class="nav flex-column gap-2">
+                <li class="nav-item">
+                    <a href="/admin/dashboard" class="nav-link text-white">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/products" class="nav-link text-white">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/categories" class="nav-link text-white">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/orders" class="nav-link text-white">Orders</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/admin/customers"
+                       class="nav-link text-white active">Customers</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <!-- Page Header -->
+            <div class="mb-4">
+                <h2>Customer Management</h2>
+                <p class="text-muted">
+                    Manage your ShopSphere customers and accounts.
+                </p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-xl-4 col-md-6">
+                    <div class="card shadow-sm border-0 p-3">
+                        <h6 class="text-muted">Total Customers</h6>
+                        <h2 id="totalCustomers">0</h2>
+                        <span class="text-muted">Registered customers</span>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-md-6">
+                    <div class="card shadow-sm border-0 p-3">
+                        <h6 class="text-muted">Active Customers</h6>
+                        <h2 class="text-success" id="activeCustomers">0</h2>
+                        <span class="text-muted">Enabled accounts</span>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-md-6">
+                    <div class="card shadow-sm border-0 p-3">
+                        <h6 class="text-muted">Blocked Customers</h6>
+                        <h2 class="text-danger" id="blockedCustomers">0</h2>
+                        <span class="text-muted">Disabled accounts</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="card shadow-sm border-0 p-3 mb-4">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-lg-5 col-md-6">
+                        <label class="form-label">Search Customers</label>
+                        <input type="text"
+                               id="searchKeyword"
+                               class="form-control"
+                               placeholder="Search by name, email or mobile...">
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label">Account Status</label>
+                        <select id="statusFilter" class="form-select">
+                            <option value="">All Customers</option>
+                            <option value="true">Active</option>
+                            <option value="false">Blocked</option>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-4 d-flex gap-2">
+                        <button class="btn btn-primary flex-fill"
+                                onclick="searchCustomers()">
+                            Search
+                        </button>
+
+                        <button class="btn btn-secondary flex-fill"
+                                onclick="resetCustomerSearch()">
+                            Reset
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Customer Table -->
+            <div class="card shadow-sm border-0 p-3">
+
+                <h5 class="mb-3">All Customers</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer Name</th>
+                                <th>Email</th>
+                                <th>Mobile</th>
+                                <th>Registered Date</th>
+                                <th>Account Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customerTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center">
+                                    Loading customers...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+
+                    <span id="paginationInfo">
+                        Showing 0 customers
+                    </span>
+
+                    <div class="d-flex align-items-center gap-2">
+
+                        <label for="pageSize" class="mb-0">Show:</label>
+
+                        <select id="pageSize"
+                                class="form-select form-select-sm"
+                                style="width: 80px;"
+                                onchange="changeCustomerPageSize()">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                        </select>
+
+                        <button class="btn btn-outline-primary btn-sm"
+                                id="previousPage"
+                                onclick="previousCustomerPage()"
+                                disabled>
+                            Previous
+                        </button>
+
+                        <span id="pageInfo">Page 0 of 0</span>
+
+                        <button class="btn btn-outline-primary btn-sm"
+                                id="nextPage"
+                                onclick="nextCustomerPage()"
+                                disabled>
+                            Next
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- Customer Details Modal -->
+<div class="modal fade" id="customerDetailsModal" tabindex="-1"
+     aria-labelledby="customerDetailsModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="customerDetailsModalLabel">
+                    Customer Details
+                </h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div id="customerDetailsLoading" class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Loading customer details...</p>
+                </div>
+
+                <div id="customerDetailsContent" style="display: none;">
+
+                    <h6 class="mb-3">Personal Information</h6>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted">Customer ID</small>
+                            <div id="detailCustomerId">-</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted">Full Name</small>
+                            <div id="detailCustomerName">-</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted">Email</small>
+                            <div id="detailCustomerEmail">-</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted">Mobile Number</small>
+                            <div id="detailCustomerMobile">-</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted">Registration Date</small>
+                            <div id="detailCustomerDate">-</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <small class="text-muted">Account Status</small>
+                            <div id="detailCustomerStatus">-</div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h6 class="mb-3">Customer Statistics</h6>
+
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-4">
+                            <div class="card bg-light border-0">
+                                <div class="card-body text-center">
+                                    <small class="text-muted">Total Orders</small>
+                                    <h4 id="detailTotalOrders" class="mb-0">0</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card bg-light border-0">
+                                <div class="card-body text-center">
+                                    <small class="text-muted">Total Spending</small>
+                                    <h4 id="detailTotalSpending" class="mb-0">₹0.00</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card bg-light border-0">
+                                <div class="card-body text-center">
+                                    <small class="text-muted">Items Purchased</small>
+                                    <h4 id="detailTotalItems" class="mb-0">0</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <h6 class="mb-3">Order History</h6>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Order Number</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="customerOrderHistoryBody">
+                                <tr>
+                                    <td colspan="4" class="text-center">
+                                        No orders found.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div id="customerDetailsError"
+                     class="alert alert-danger"
+                     style="display: none;">
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<script th:src="@{/js/admin-customers.js}"></script>
+</body>
+</html>

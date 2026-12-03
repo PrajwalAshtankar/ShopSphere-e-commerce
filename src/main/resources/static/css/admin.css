@@ -1,0 +1,89 @@
+body {
+	background-color: #f4f6f9;
+	font-family: Arial, sans-serif;
+}
+
+aside {
+	min-height: 100vh;
+}
+
+aside h3 {
+	color: #ffffff;
+	font-weight: 700;
+}
+
+aside .nav-link {
+	padding: 12px 15px;
+	border-radius: 8px;
+	transition: background-color 0.2s ease;
+}
+
+aside .nav-link:hover {
+	background-color: #343a40;
+}
+
+main h2 {
+	font-weight: 700;
+	color: #212529;
+}
+
+/* Fixed Admin Sidebar */
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 250px;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1030;
+    background-color: #212529;
+    padding: 24px 16px;
+}
+
+/* Sidebar Brand */
+.admin-sidebar h3 {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Sidebar Links */
+.admin-sidebar .nav-link {
+    color: #dee2e6;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.admin-sidebar .nav-link:hover {
+    background-color: #343a40;
+    color: #ffffff;
+}
+
+.admin-sidebar .nav-link.active {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+/* Main Content */
+.admin-main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    padding: 24px;
+}
+
+/* Responsive Sidebar */
+@media (max-width: 767.98px) {
+    .admin-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: auto;
+    }
+
+    .admin-main {
+        margin-left: 0;
+        width: 100%;
+    }
+}

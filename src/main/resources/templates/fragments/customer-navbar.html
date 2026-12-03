@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <nav th:fragment="navbar(activePage)"
+         class="navbar navbar-expand-lg navbar-light sticky-top home-navbar">
+
+        <div class="container">
+
+            <!-- BRAND -->
+            <a class="navbar-brand" href="/">
+                Shop<span>Sphere.</span>
+            </a>
+
+            <!-- MOBILE TOGGLE -->
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#customerNavbar"
+                    aria-controls="customerNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- NAVIGATION -->
+            <div class="collapse navbar-collapse" id="customerNavbar">
+
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+                    <!-- HOME -->
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           th:classappend="${activePage == 'home'} ? ' active' : ''"
+                           href="/">
+                            <i class="fa-solid fa-house me-1"></i>
+                            Home
+                        </a>
+                    </li>
+
+                    <!-- SHOP -->
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           th:classappend="${activePage == 'shop'} ? ' active' : ''"
+                           href="/shop">
+                            <i class="fa-solid fa-store me-1"></i>
+                            Shop
+                        </a>
+                    </li>
+
+                    <!-- CART -->
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           th:classappend="${activePage == 'cart'} ? ' active' : ''"
+                           href="/cart">
+                            <i class="fa-solid fa-cart-shopping me-1"></i>
+                            My Cart
+                        </a>
+                    </li>
+
+                    <!-- ORDERS -->
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           th:classappend="${activePage == 'orders'} ? ' active' : ''"
+                           href="/my-orders">
+                            <i class="fa-solid fa-box-open me-1"></i>
+                            My Orders
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- AUTHENTICATION LINKS -->
+                <div class="d-flex align-items-center gap-2 home-auth-links"
+                     id="authLinks">
+
+                    <a href="/login" class="btn-login">
+                        <i class="fa-solid fa-right-to-bracket me-1"></i>
+                        Login
+                    </a>
+
+                    <a href="/register" class="btn-register">
+                        <i class="fa-solid fa-user-plus me-1"></i>
+                        Register
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </nav>
+
+</body>
+</html>
